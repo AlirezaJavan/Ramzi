@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="DesignSurface">
+    <option name="filePathToZoomLevelMap">
+      <map>
+        <entry key="..\:/Users/Alireza/AndroidStudioProjects/RamzYab/app/src/main/res/drawable/alert_background.xml" value="0.262" />
+        <entry key="..\:/Users/Alireza/AndroidStudioProjects/RamzYab/app/src/main/res/drawable/black_background.xml" value="0.262" />
+        <entry key="..\:/Users/Alireza/AndroidStudioProjects/RamzYab/app/src/main/res/drawable/button_green_background.xml" value="0.262" />
+        <entry key="..\:/Users/Alireza/AndroidStudioProjects/RamzYab/app/src/main/res/drawable/button_red_background.xml" value="0.262" />
+        <entry key="..\:/Users/Alireza/AndroidStudioProjects/RamzYab/app/src/main/res/drawable/button_red_gradient.xml" value="0.305" />
+        <entry key="..\:/Users/Alireza/AndroidStudioProjects/RamzYab/app/src/main/res/drawable/category.xml" value="0.305" />
+        <entry key="..\:/Users/Alireza/AndroidStudioProjects/RamzYab/app/src/main/res/drawable/factor_background.xml" value="0.305" />
+        <entry key="..\:/Users/Alireza/AndroidStudioProjects/RamzYab/app/src/main/res/drawable/factor_background_success.xml" value="0.305" />
+        <entry key="..\:/Users/Alireza/AndroidStudioProjects/RamzYab/app/src/main/res/drawable/ic_launcher_background.xml" value="0.1695" />
+        <entry key="..\:/Users/Alireza/AndroidStudioProjects/RamzYab/app/src/main/res/font/b_yekan.xml" value="0.36770833333333336" />
+        <entry key="..\:/Users/Alireza/AndroidStudioProjects/RamzYab/app/src/main/res/layout/activity_alert.xml" value="0.3375" />
+        <entry key="..\:/Users/Alireza/AndroidStudioProjects/RamzYab/app/src/main/res/layout/activity_main.xml" value="0.3234375" />
+        <entry key="..\:/Users/Alireza/AndroidStudioProjects/RamzYab/app/src/main/res/layout/alert_dialog.xml" value="0.3375" />
+        <entry key="..\:/Users/Alireza/AndroidStudioProjects/RamzYab/app/src/main/res/layout/confirm_dialog.xml" value="0.3375" />
+        <entry key="..\:/Users/Alireza/AndroidStudioProjects/RamzYab/app/src/main/res/layout/posneg_dialog.xml" value="0.3375" />
+        <entry key="..\:/Users/Alireza/AndroidStudioProjects/RamzYab/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml" value="0.1695" />
+        <entry key="..\:/Users/Alireza/AndroidStudioProjects/RamzYab/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml" value="0.1695" />
+      </map>
+    </option>
+  </component>
+  <component name="ExternalStorageConfigurationManager" enabled="true" />
+  <component name="ProjectRootManager" version="2" languageLevel="JDK_21" default="true" project-jdk-name="jbr-21" project-jdk-type="JavaSDK">
+    <output url="file://$PROJECT_DIR$/build/classes" />
+  </component>
+  <component name="ProjectType">
+    <option name="id" value="Android" />
+  </component>
+</project>

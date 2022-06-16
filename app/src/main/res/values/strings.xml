@@ -1,0 +1,29 @@
+<resources>
+    <string name="app_name">رمزی</string>
+    <string name="main_desc">دوست عزیز، برای اینکه برنامه درست کار کنه و بتونه رمز دوم شما رو از پیامک کپی کنه باید دسترسی خوندن پیامک ها رو به برنامه بدی.</string>
+    <string name="main_battery_desc">دوست عزیز، برای اینکه برنامه بتونه همیشه اجرا بمونه تا بتونه پیامک های رمز دوم رو پیدا کنه لازمه که از لیست بهینه سازی برای باتری خارج بشه.</string>
+    <string name="main_battery_desc2">برنامه از لیست بهینه سازی خارج است</string>
+    <string name="main_desc2">برنامه در حال نظارت بر پیامک های بانکی شما می باشد</string>
+    <string name="main_title">به رمزی خوش آمدید</string>
+    <string name="main_rate">از برنامه خوشت اومد؟</string>
+    <string name="main_rate_sub">کلیک کن و تو بازار بهم ستاره بده</string>
+    <string name="main_button">فراهم کردن دسترسی خواندن پیامک</string>
+    <string name="main_battery_button">خارج کردن از لیست بهینه سازی</string>
+    <string name="send_for_friends"><u>ارسال لینک برنامه برای بقیه</u></string>
+    <string name="success_text">تبریک. شما می توانید از برنامه استفاده کنید</string>
+    <string name="success_image_content_desc">موفق</string>
+    <string name="dialog_text">برای استفاده از برنامه باید دسترسی خواندن پیامک داده شود. برای این منظور در تنظیمات برنامه
+    و بخش دسترسی ها، دسترسی پیامک را فعال کنید</string>
+    <string name="copy_success">رمز پویا با موفقیت کپی شد</string>
+    <string name="notification_title">رمزی</string>
+    <string name="notification_content">رمزی در انتظار دریافت رمز پویا</string>
+    <string name="ramzi_channel">این گزینه باید فعال باشد</string>
+    <string name="acra_dialog_text">خطا در برنامه رمزی</string>
+    <string name="acra_dialog_title">خظا</string>
+    <string name="acra_dialog_ok">ارسال گزارش</string>
+    <string name="acra_dialog_cancel">خروج</string>
+    <string name="acra_dialog_comment">اگه گزارش خاصی دریاره خطا دارید میتونین اینجا بنویسین</string>
+    <string name="acra_dialog_email">ایمیل خود را وارد کنید</string>
+    <string name="acra_mail_subject">خطا در برنامه رمزی</string>
+    <string name="acra_mail_body">برنامه رمزی با مشکل مواجه شده. فایل خطا پیوست شده است</string>
+</resources>

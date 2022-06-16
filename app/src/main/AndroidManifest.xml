@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.RECEIVE_SMS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"/>
+
+    <!-- Required companion for RECEIVE_SMS to pass Play Store review -->
+    <uses-feature
+        android:name="android.hardware.telephony"
+        android:required="false" />
+
+    <queries>
+        <package android:name="com.farsitel.bazaar" />
+    </queries>
+
+    <application
+        android:name="com.javan.ramzi.application.App"
+        android:allowBackup="true"
+        android:icon="@drawable/ramzi"
+        android:label="@string/app_name"
+        android:roundIcon="@drawable/ramzi"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.ramzi">
+
+        <property
+            android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+            android:value="Listens for incoming SMS to extract and copy OTP codes to clipboard" />
+
+        <activity
+            android:name="com.javan.ramzi.ui.MainActivity"
+            android:exported="true"
+            android:theme="@style/Theme.ramzi">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <service
+            android:name="com.javan.ramzi.services.SmsService"
+            android:enabled="true"
+            android:icon="@drawable/ramzi"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <intent-filter>
+                <action android:name="com.javan.ramzi.START_SMS_SERVICE" />
+            </intent-filter>
+        </service>
+
+        <receiver
+            android:name="com.javan.ramzi.receivers.CopyAgainReceiver"
+            android:exported="false" />
+
+        <service
+            android:name="com.javan.ramzi.tile.SmsQsTile"
+            android:exported="true"
+            android:icon="@drawable/ramzi"
+            android:label="رمزیاب"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <receiver
+            android:name="com.javan.ramzi.widget.RamziWidget"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info" />
+        </receiver>
+
+        <receiver
+            android:name="com.javan.ramzi.broadcasts.Startup"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter android:priority="999">
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+            </intent-filter>
+        </receiver>
+
+    </application>
+
+</manifest>
