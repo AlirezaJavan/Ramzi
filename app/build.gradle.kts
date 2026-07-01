@@ -22,8 +22,8 @@ android {
 
     defaultConfig {
         applicationId = "com.javan.ramzi"
-        versionCode = 7
-        versionName = "2.0.1"
+        versionCode = 8
+        versionName = "2.0.2"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

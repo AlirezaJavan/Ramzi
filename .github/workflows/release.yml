@@ -4,14 +4,59 @@ on:
   push:
     branches: [ master ]
     tags:
-      - "v*"
-
-permissions:
-  contents: write
+      - "v*.*.*"
+  workflow_dispatch:
+    inputs:
+      version_name:
+        description: 'Version name (e.g. v1.0.0)'
+        required: true
+        default: 'v1.0.0'
 
 jobs:
-  build-and-release:
+  check:
+    name: Check release conditions
     runs-on: ubuntu-latest
+    outputs:
+      should_release: ${{ steps.check.outputs.should_release }}
+      version_name: ${{ steps.check.outputs.version_name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Evaluate trigger
+        id: check
+        run: |
+          EVENT="${{ github.event_name }}"
+          REF_TYPE="${{ github.ref_type }}"
+
+          if [ "$EVENT" = "push" ] && [ "$REF_TYPE" = "branch" ]; then
+            OLD=$(git show HEAD~1:app/build.gradle.kts | grep -oP 'versionCode = \K\d+' || echo "0")
+            NEW=$(grep -oP 'versionCode = \K\d+' app/build.gradle.kts)
+            if [ "$OLD" != "$NEW" ]; then
+              VERSION=$(grep -oP 'versionName = "\K[^"]+' app/build.gradle.kts)
+              echo "should_release=true" >> "$GITHUB_OUTPUT"
+              echo "version_name=v${VERSION}" >> "$GITHUB_OUTPUT"
+            else
+              echo "should_release=false" >> "$GITHUB_OUTPUT"
+              echo "version_name=" >> "$GITHUB_OUTPUT"
+            fi
+          elif [ "$EVENT" = "push" ] && [ "$REF_TYPE" = "tag" ]; then
+            echo "should_release=true" >> "$GITHUB_OUTPUT"
+            echo "version_name=${{ github.ref_name }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "should_release=true" >> "$GITHUB_OUTPUT"
+            echo "version_name=${{ github.event.inputs.version_name }}" >> "$GITHUB_OUTPUT"
+          fi
+
+  release:
+    name: Build & Release
+    needs: check
+    if: needs.check.outputs.should_release == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
     steps:
       - uses: actions/checkout@v4
 
@@ -27,18 +72,6 @@ jobs:
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
 
-      - name: Resolve release tag
-        id: tag
-        run: |
-          if [ "${{ github.ref_type }}" = "tag" ]; then
-            echo "name=${{ github.ref_name }}" >> "$GITHUB_OUTPUT"
-            echo "prerelease=false" >> "$GITHUB_OUTPUT"
-          else
-            version_name=$(grep -m1 'versionName = ' app/build.gradle.kts | sed -E 's/.*"(.*)".*/\1/')
-            echo "name=v${version_name}-build${{ github.run_number }}" >> "$GITHUB_OUTPUT"
-            echo "prerelease=true" >> "$GITHUB_OUTPUT"
-          fi
-
       - name: Decode release keystore
         env:
           RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
@@ -51,19 +84,27 @@ jobs:
           RELEASE_STORE_PASSWORD: ${{ secrets.RELEASE_STORE_PASSWORD }}
           RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
           RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
-        run: ./gradlew :app:bundleRelease :app:assembleRelease
+        run: ./gradlew :app:bundleRelease :app:assembleRelease --stacktrace
 
       - name: Remove decoded keystore
         if: always()
         run: rm -f "${{ runner.temp }}/release.jks"
 
+      - name: Rename artifacts
+        run: |
+          VERSION="${{ needs.check.outputs.version_name }}"
+          mv app/build/outputs/apk/release/app-release.apk \
+             app/build/outputs/apk/release/ramzi-${VERSION}.apk
+          mv app/build/outputs/bundle/release/app-release.aab \
+             app/build/outputs/bundle/release/ramzi-${VERSION}.aab
+
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ steps.tag.outputs.name }}
-          prerelease: ${{ steps.tag.outputs.prerelease }}
+          tag_name: ${{ needs.check.outputs.version_name }}
+          name: Ramzi ${{ needs.check.outputs.version_name }}
           target_commitish: ${{ github.sha }}
-          files: |
-            app/build/outputs/bundle/release/*.aab
-            app/build/outputs/apk/release/*.apk
           generate_release_notes: true
+          files: |
+            app/build/outputs/apk/release/ramzi-${{ needs.check.outputs.version_name }}.apk
+            app/build/outputs/bundle/release/ramzi-${{ needs.check.outputs.version_name }}.aab
