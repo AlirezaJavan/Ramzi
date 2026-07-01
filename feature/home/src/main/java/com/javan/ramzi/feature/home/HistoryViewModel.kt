@@ -13,19 +13,22 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
-class HistoryViewModel @Inject constructor(
-    private val repository: OtpHistoryRepository,
-    private val clipboardRepository: ClipboardRepository
-) : ViewModel() {
+class HistoryViewModel
+    @Inject
+    constructor(
+        private val repository: OtpHistoryRepository,
+        private val clipboardRepository: ClipboardRepository,
+    ) : ViewModel() {
+        val history: StateFlow<List<OtpEntry>> =
+            repository
+                .getHistory()
+                .stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
 
-    val history: StateFlow<List<OtpEntry>> = repository.getHistory()
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
+        fun copy(code: String) {
+            clipboardRepository.copyToClipboard("رمز یک‌بار مصرف", code)
+        }
 
-    fun copy(code: String) {
-        clipboardRepository.copyToClipboard("رمز یک‌بار مصرف", code)
+        fun clear() {
+            viewModelScope.launch { repository.clear() }
+        }
     }
-
-    fun clear() {
-        viewModelScope.launch { repository.clear() }
-    }
-}

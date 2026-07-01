@@ -19,3 +19,11 @@
 # If you keep the line number information, uncomment this to
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
+
+# ACRA (acra-core/acra-mail) transitively pulls in google-auto-service's
+# annotation processor, which references JDK-only annotation processing
+# classes that don't exist on Android and are never invoked at runtime.
+-dontwarn com.google.auto.service.processor.**
+-dontwarn javax.annotation.processing.**
+-dontwarn javax.lang.model.**
+-dontwarn javax.tools.**
